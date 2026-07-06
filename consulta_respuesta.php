@@ -1,7 +1,7 @@
 <?PHP
-    session_start();
-    include('fn/login_ctrl.php');
-    include('fn/list_opciones.php');
+session_start();
+include('fn/login_ctrl.php');
+include('fn/list_opciones.php');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion - EnlaceInmobiliario</title>
+    <title>Gestion - InmobiliariaRodriguezGualda</title>
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -62,10 +62,10 @@
                                 </li>
                                 <li class="submenu-item">
                                     <a href="pedidos.php">Pedidos</a>
-                                </li>                              
+                                </li>
                             </ul>
                         </li>
-                        
+
                         <li class="sidebar-item has-sub ">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-stack"></i>
@@ -80,9 +80,9 @@
                                 </li>
                                 <li class="submenu-item">
                                     <a href="propiedades.php">Propiedades</a>
-                                </li>                                  
+                                </li>
                             </ul>
-                        </li>   
+                        </li>
 
                         <li class="sidebar-item">
                             <a href="fn/logout.php" class='sidebar-link'>
@@ -108,7 +108,7 @@
             </div>
             <div class="page-content">
                 <section class="row">
-                    <div class="col-12 col-lg-9">                        
+                    <div class="col-12 col-lg-9">
                         <div class="row">
                             <div class="col-12">
                                 <div class="card">
@@ -124,32 +124,32 @@
                                                         <label for="basicInput">Tipo de Propiedad</label>
                                                         <select class="choices form-select" id='idPropiedad' name='idPropiedad' require>
                                                             <option value=""></option>
-                                                            <?PHP while($propiedad=mysqli_fetch_assoc($rtspropiedad)){?>
-                                                            <option value="<?PHP echo $propiedad['idPropiedad']; ?>"> <?PHP echo $propiedad['nombrePropiedad'];?></option>
-                                                            <?PHP } ?> 
-                                                        </select>                                    
+                                                            <?PHP while ($propiedad = mysqli_fetch_assoc($rtspropiedad)) { ?>
+                                                                <option value="<?PHP echo $propiedad['idPropiedad']; ?>"> <?PHP echo $propiedad['nombrePropiedad']; ?></option>
+                                                            <?PHP } ?>
+                                                        </select>
                                                     </div>
 
                                                     <div class="form-group">
                                                         <label for="basicInput">Tipo de Operacion</label>
-                                                        <select class="choices form-select" id='idOperacion' name='idOperacion'require>
+                                                        <select class="choices form-select" id='idOperacion' name='idOperacion' require>
                                                             <option selected value=""></option>
-                                                            <?PHP while($operacion=mysqli_fetch_assoc($rtsoperacion)){?>
-                                                            <option value="<?PHP echo $operacion['idOperacion']; ?>"> <?PHP echo $operacion['nombreOperacion'];?></option>
-                                                            <?PHP } ?> 
-                                                        </select>                                    
-                                                    </div>                                                  
+                                                            <?PHP while ($operacion = mysqli_fetch_assoc($rtsoperacion)) { ?>
+                                                                <option value="<?PHP echo $operacion['idOperacion']; ?>"> <?PHP echo $operacion['nombreOperacion']; ?></option>
+                                                            <?PHP } ?>
+                                                        </select>
+                                                    </div>
 
                                                     <div class="form-group">
                                                         <label for="basicInput">Agente</label>
                                                         <input type="text" class="form-control" id='idAgenteInmueble' name='idAgenteInmueble'
-                                                            placeholder="Nombre del Agente">                                   
+                                                            placeholder="Nombre del Agente">
                                                     </div>
 
                                                     <div class="form-group">
                                                         <label for="basicInput">Nombre y Apellido</label>
                                                         <input type="text" class="form-control" id='nombreConsulta' name='nombreConsulta'
-                                                            placeholder="Nombre y Apellido">                                   
+                                                            placeholder="Nombre y Apellido">
                                                     </div>
 
                                                     <div class="form-group">
@@ -161,17 +161,17 @@
                                                     <div class="form-group">
                                                         <label for="basicInput">Fecha de Consulta</label>
                                                         <input type="datetime" class="form-control" id='fechaConsulta' name='fechaConsulta'
-                                                            placeholder="Fecha de Consulta">                                   
+                                                            placeholder="Fecha de Consulta">
                                                     </div>
-                                                    
+
                                                     <div class="form-group">
                                                         <label for="basicInput">Fecha de Respuesta</label>
                                                         <input type="datetima" class="form-control" id='fechaRespuestaConsulta' name='fechaRespuestaConsulta'
                                                             placeholder="Fecha de Respuesta">
                                                     </div>
-                                                    
 
-                                                <!--    <div class="form-group">
+
+                                                    <!--    <div class="form-group">
                                                         <label for="basicInput">Fecha</label>
                                                         <input type="text" class="form-control" id='banosInmueble' name='banosInmueble'
                                                             placeholder="Baños">
@@ -210,26 +210,26 @@
                                                     </div>
                                                 </div> -->
 
-                                                <div class="buttons">
-                                                    <input type="hidden" id="abm" name="abm" value="a"/>
-                                                    <button type="submit" class="btn btn-primary me-1 mb-1">Guardar</button>
-                                                    <button type="reset" class="btn btn-secondary me-1 mb-1">Reset</button>
-                                                    <a href="inmuebles.php" class="btn btn-warning me-1 mb-1">Cancelar</a>
-                                                </div> 
+                                                    <div class="buttons">
+                                                        <input type="hidden" id="abm" name="abm" value="a" />
+                                                        <button type="submit" class="btn btn-primary me-1 mb-1">Guardar</button>
+                                                        <button type="reset" class="btn btn-secondary me-1 mb-1">Reset</button>
+                                                        <a href="inmuebles.php" class="btn btn-warning me-1 mb-1">Cancelar</a>
+                                                    </div>
                                             </form>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>                        
-                    </div>                    
+                        </div>
+                    </div>
                 </section>
             </div>
 
             <footer>
                 <div class="footer clearfix mb-0 text-muted">
                     <div class="float-start">
-                        <p>2022 &copy; Enlace Inmobiliario</p>
+                        <p>2022 &copy; Inmobiliaria Rodriguez Gualda</p>
                     </div>
                 </div>
             </footer>
@@ -240,7 +240,7 @@
 
     <script src="assets/vendors/apexcharts/apexcharts.js"></script>
     <script src="assets/js/pages/dashboard.js"></script>
-    <script src="https://kit.fontawesome.com/1ffc2bde27.js" crossorigin="anonymous"></script>                                                            
+    <script src="https://kit.fontawesome.com/1ffc2bde27.js" crossorigin="anonymous"></script>
     <script src="assets/js/main.js"></script>
 </body>
 
